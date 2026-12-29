@@ -444,7 +444,7 @@ class MelodyPlayer:
     def _seek_changed(self, value):
         pass
 
-        def _seek_release(self, event):
+    def _seek_release(self, event):
         self.dragging_seek = False
         if pygame and self.duration > 0 and self.current_index >= 0:
             target = float(self.seek_var.get())
