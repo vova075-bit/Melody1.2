@@ -438,7 +438,7 @@ class MelodyPlayer:
     def next_track(self):
         if self.tracks:
             self.current_index = (self.current_index + 1) % len(self.tracks)
-            elf.play_current()
+            self.play_current()
 
     def previous_track(self):
         if self.tracks:
