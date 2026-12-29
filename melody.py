@@ -184,8 +184,8 @@ class MelodyPlayer:
                   activeforeground=FG, bd=0, font=("Segoe UI", 9),
                   cursor="hand2").pack()
         
-        def _draw_play_button(self):
-        c = self.play_canvas
+    def _draw_play_button(self):
+         c = self.play_canvas
         c.delete("all")
         c.create_oval(12, 12, 238, 238, outline=FG, width=4)
         if self.is_playing:
@@ -195,7 +195,7 @@ class MelodyPlayer:
             c.create_polygon(94, 72, 94, 178, 181, 125,
                              outline=FG, fill="", width=5, joinstyle="round")
         
-        def _draw_arrow(self, canvas, direction):
+    def _draw_arrow(self, canvas, direction):
         canvas.delete("all")
         if direction == "left":
             points = [48, 8, 48, 24, 22, 24, 22, 40, 48, 40, 48, 56, 8, 32]
@@ -203,7 +203,7 @@ class MelodyPlayer:
             points = [18, 8, 18, 24, 44, 24, 44, 40, 18, 40, 18, 56, 58, 32]
         canvas.create_polygon(points, outline=FG, fill="", width=3, joinstyle="miter")
 
-        def _build_library(self):
+    def _build_library(self):
         self.library = tk.Frame(self.root, bg="#080808")
         header = tk.Frame(self.library, bg="#080808")
         header.pack(fill="x", padx=35, pady=(28, 18))
@@ -243,7 +243,7 @@ class MelodyPlayer:
         self.list_canvas.bind("<Configure>", lambda e: self.list_canvas.itemconfigure(
             self.list_window, width=e.width))
 
-        def toggle_library(self):
+    def toggle_library(self):
         if self.library_visible:
             self.library.pack_forget()
             self.main.pack(fill="both", expand=True)
@@ -255,7 +255,7 @@ class MelodyPlayer:
             self._refresh_library()
             self.search_entry.focus_set()
 
-        def add_files(self):
+    def add_files(self):
         files = filedialog.askopenfilenames(
             title="Выбери музыку",
             filetypes=[("Аудиофайлы", "*.mp3 *.wav *.ogg *.flac"),
@@ -393,7 +393,7 @@ class MelodyPlayer:
         except Exception as exc:
             messagebox.showerror("Ошибка воспроизведения", str(exc))
 
-        def _duration(self, path):
+    def _duration(self, path):
         if MutagenFile:
             try:
                 audio = MutagenFile(path)
@@ -407,7 +407,7 @@ class MelodyPlayer:
                 pass
         return 0
 
-        def toggle_play(self):
+    def toggle_play(self):
         if not pygame:
             return
         if self.is_paused:
@@ -428,12 +428,12 @@ class MelodyPlayer:
             messagebox.showinfo("Melody", "Сначала добавь музыку.")
         self._draw_play_button()
 
-        def next_track(self):
+    def next_track(self):
         if self.tracks:
             self.current_index = (self.current_index + 1) % len(self.tracks)
-            self.play_current()
+            elf.play_current()
 
-        def previous_track(self):
+    def previous_track(self):
         if self.tracks:
             self.current_index = (self.current_index - 1) % len(self.tracks)
             self.play_current()
@@ -441,7 +441,7 @@ class MelodyPlayer:
         def _seek_press(self, event):
         self.dragging_seek = True
 
-        def _seek_changed(self, value):
+    def _seek_changed(self, value):
         pass
 
         def _seek_release(self, event):
@@ -454,7 +454,7 @@ class MelodyPlayer:
             except Exception:
                 pass
 
-        def _tick(self):
+    def _tick(self):
         if pygame and self.current_index >= 0 and self.is_playing:
             if not pygame.mixer.music.get_busy():
                 self.next_track()
@@ -467,11 +467,11 @@ class MelodyPlayer:
         self.root.after(400, self._tick)
 
     @staticmethod
-        def _fmt(seconds):
+    def _fmt(seconds):
         seconds = max(0, int(seconds))
         return f"{seconds // 60}:{seconds % 60:02d}"
 
-        def _close(self):
+    def _close(self):
         self._save_library()
         if pygame:
             try:
