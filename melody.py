@@ -278,7 +278,7 @@ class MelodyPlayer:
         elif files:
             messagebox.showinfo("Melody", "Выбранные файлы уже есть в библиотеке.")
 
-        def _refresh_library(self):
+    def _refresh_library(self):
         if not hasattr(self, "list_inner"):
             return
         for child in self.list_inner.winfo_children():
@@ -315,7 +315,7 @@ class MelodyPlayer:
             for w in (row, cover, title_box, *title_box.winfo_children()):
                 w.bind("<Button-1>", lambda e, i=index: self.play_index(i))
 
-        def _get_cover(self, path, size=(280, 280)):
+    def _get_cover(self, path, size=(280, 280)):
         if not Image or not MutagenFile:
             return None
         cache_key = (path, size)
@@ -350,7 +350,7 @@ class MelodyPlayer:
             pass
         return None
 
-        def _show_track(self):
+    def _show_track(self):
         if self.current_index < 0 or self.current_index >= len(self.tracks):
             self.song_title.config(text="Добавь свою музыку")
             self.artist_label.config(text="Твоя музыка — в одном месте")
@@ -372,11 +372,11 @@ class MelodyPlayer:
         if self.library_visible:
             self._refresh_library()
 
-        def play_index(self, index):
+    def play_index(self, index):
         self.current_index = index
         self.play_current()
 
-        def play_current(self):
+    def play_current(self):
         if not pygame or self.current_index < 0 or self.current_index >= len(self.tracks):
             return
         path = self.tracks[self.current_index]
@@ -438,7 +438,7 @@ class MelodyPlayer:
             self.current_index = (self.current_index - 1) % len(self.tracks)
             self.play_current()
 
-        def _seek_press(self, event):
+    def _seek_press(self, event):
         self.dragging_seek = True
 
     def _seek_changed(self, value):
