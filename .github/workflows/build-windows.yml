@@ -23,7 +23,7 @@ jobs:
           pip install pyinstaller
 
       - name: Build Melody
-        run: pyinstaller --noconfirm --windowed --name Melody melody.py
+        run: pyinstaller --noconfirm --onefile --windowed --name Melody melody.py
 
       - name: Install Inno Setup
         run: choco install innosetup -y
