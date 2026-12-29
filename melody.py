@@ -185,7 +185,7 @@ class MelodyPlayer:
                   cursor="hand2").pack()
         
     def _draw_play_button(self):
-         c = self.play_canvas
+        c = self.play_canvas
         c.delete("all")
         c.create_oval(12, 12, 238, 238, outline=FG, width=4)
         if self.is_playing:
