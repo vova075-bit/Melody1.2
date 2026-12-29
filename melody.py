@@ -67,7 +67,14 @@ class MelodyPlayer:
         self._show_track()
         self._tick()
         self.root.protocol("WM_DELETE_WINDOW", self._close)
+    def _volume_changed(self, value):
+        volume = max(0.0, min(1.0, float(value) / 100))
+        pygame.mixer.music.set_volume(volume)
 
+        if volume == 0:
+            self.volume_icon.config(text="🔇")
+        else:
+            self.volume_icon.config(text="🔊")
     def _load_library(self):
         try:
             if LIBRARY_FILE.exists():
