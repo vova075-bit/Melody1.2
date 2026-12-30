@@ -108,8 +108,8 @@ class MelodyPlayer:
 
         self.cover_label = tk.Label(self.stage, bg="#101010", fg="#777777",
                                     text="♫", font=("Segoe UI", 60))
-        self.cover_label.place(relx=0.0, rely=0.0, anchor="nw",
-                       width=360, height=360)
+       self.cover_label.place(relx=0.0, rely=0.0, anchor="nw",
+                       width=280, height=280)
 
         self.right = tk.Frame(self.stage, bg=BG)
         self.right.place(relx=0.48, rely=0.0, relwidth=0.52, relheight=0.95)
